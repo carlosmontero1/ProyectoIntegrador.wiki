@@ -8,7 +8,7 @@ Al realizar un mapeo (.map) y obtener (.get) de la columna que es de tipo de dat
 
 Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección del mismo tipo de dato que la colección original
 
-| Nombre de la Columna__________  | Tipo__________             | Proposito     | Observaciones |
+| Nombre de la Columna  | Tipo             | Proposito     | Observaciones |
 | -------------         | -------------    | ------------- | ------------- |
 | index                 | String => int    | Enumerar las diferentes filas / entradas en orden secuencial de 1 en 1 empezando desde el valor 0 | Content Cell  |
 | budget                | String => int    | Almacenar el numero entero de la cantidad de dinero que se ha invertido y se ha utilizado en la producción de la película  | Content Cell  |

@@ -1,5 +1,11 @@
 Welcome to the ProyectoIntegrador wiki!
 
+Integrantes:
+
+* Carlos Montero
+* Isaac Quezada
+* Felipe Jimenez 
+
 ## Tabla de Datos
 
 El .CSV es de tipo de dato **Map[String, String]**
@@ -20,12 +26,12 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 | original_title        | String           | Almacenar el titulo original de la película   | - Dependiendo del país y el lenguaje de la película, el original_title esta almacenado en el idioma original en el país/lenguaje de la película   |
 | overview              | String           | Almacenar un resumen abstracto de lo que trata la película con una recopilación de eventos importantes y una descripción de los personajes principales  | - Existen 3 valores que son nulos, a simple vista parecen ser 4, pero una película de ellos (The Helix... Loaded) contiene un espacio en blanco en su overview, lo cual hace que no este vacío  |
 | popularity            | String => double | Almacenar un numero real del 0 hasta el 100 que establece la popularidad de la película  | - Parece ser un valor de porcentaje <br> - tiene dos valores (7.794 y 18.913) los cuales tienen tres dígitos después del punto decimal (los únicos con esta característica) que se orden fuera del rango 0-100 en la app Numbers.   |
-| production_companies  | String => JSON   | Almacenar el name (nombre) y el id de la(s) compañía(s) que participaron en la producción de la película | Content Cell  |
-| production_countries  | String => JSON   | Almacenar el código iso_3166_1 y name (nombre) del pais o países en donde se realizo la producción de la película | Content Cell  |
-| release_date          | String (Date)    | Almacenar la fecha de lanzamiento de la película  | Content Cell  |
-| revenue               | String => int    | Almacenar el numero entero de ganancias de la película | Content Cell  |
-| runtime               | String => double | Almacenar un numero real que muestra el tiempo de duración de la película  | Content Cell  |
-| spoken_languages      | String => JSON   | Almacenar el código iso_639_1 y name (nombre) de los idiomas que se hablan en la película | Content Cell  |
+| production_companies  | String => JSON   | Almacenar el name (nombre) y el id de la(s) compañía(s) que participaron en la producción de la película | - Existen películas con valores nulos ya que se desconoce el valor del dato <br> - Hay casos en el que una película no tiene una compañía de producción, pero los demás tienen 1, o dos o mas  |
+| production_countries  | String => JSON   | Almacenar el código iso_3166_1 y name (nombre) del país o países en donde se realizo la producción de la película | - Existen valores nulos <br> - La gran mayoría de películas fue producida solamente en "United States of America" o "United States of America" esta entre sus países de producción. |
+| release_date          | String (Date)    | Almacenar la fecha de lanzamiento de la película  | - Existe solamente una fila que tiene un valor nulo en esta columna <br> - El formato es ISO 8601 de Año - Mes - Día. ISO 8601 es un estándar internacional para comunicar la fecha.  |
+| revenue               | String => int    | Almacenar el numero entero de ganancias de la película | - No existen valores nulos <br> - Si se desconoce la cantidad de ganancias es posible que se haya ingresado 0 debido a que es posible que el campo sea NOT NULL  |
+| runtime               | String => double | Almacenar un numero real que muestra el tiempo de duración de la película  | - No existen valores nulos <br> - Todos son valores reales con decimal, pero no existe un valor que después de la coma tenga un numero que no sea 0 <br> - El tiempo de duración este dado en minutos   |
+| spoken_languages      | String => JSON   | Almacenar el código iso_639_1 y name (nombre) de los idiomas que se hablan en la película | - Existen películas en el que no existe conversación en ella por lo cual unas películas no tienen un valor en este campo <br> - La mayoría esta hablada o incluye el lenguaje "English" con el iso_639_1 "en"  |
 | status                | String           | Almacena el status de la película, si esta Released (lanzada), Rumored (rumoreada), o Post Production (post-producción) | Content Cell  |
 | tagline               | String           | Almacena el eslogan de la pelicula  | Content Cell  |
 | title                 | String           | Almacena la traducción del titulo original a ingles  | Content Cell  |
@@ -35,6 +41,3 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 | crew                  | String => JSON   | Almacena el name (nombre), gender (genero), department (departamento), job (posición de trabajo), credit_id (id de crédito) y id (id)  | Content Cell  |
 | director              | String           | Almacena el nombre del directo de la película  | Content Cell  |
 
-
-
-* * 

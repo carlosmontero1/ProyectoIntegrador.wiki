@@ -10,11 +10,11 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 
 | Nombre de la Columna  | Tipo             | Proposito     | Observaciones |
 | -------------         | -------------    | ------------- | ------------- |
-| index                 | String => int    | Enumerar las diferentes filas / entradas en orden secuencial de 1 en 1 empezando desde el valor 0 | * Ningún valor numérico se repite *** * Puede servir como llave primaria |
-| budget                | String => int    | Almacenar el numero entero de la cantidad de dinero que se ha invertido y se ha utilizado en la producción de la película  | Content Cell  |
-| genres                | String           | Almacenar los diferentes géneros por los cuales ha sido clasificada la película | Content Cell  |
-| homepage              | String (URI)     | Almacenar la pagina web (URL) de la pelicula  | Content Cell  |
-| id                    | String => int    | Content Cell  | Content Cell  |
+| index                 | String => int    | Enumerar las diferentes filas / entradas en orden secuencial de 1 en 1 empezando desde el valor 0 | - Ningún valor numérico se repite <br> - Puede servir como llave primaria |
+| budget                | String => int    | Almacenar el numero entero de la cantidad de dinero que se ha invertido y se ha utilizado en la producción de la película  | - No existen valores nulos <br> - Existen valores 0 lo cual puede significar que se ingreso 0 en representación de un valor nulo ya que no se conocía el valor de este dato y era necesario ingresar un valor ya que pudo ser un campo NOT NULL donde es obligatorio ingresar un dato |
+| genres                | String           | Almacenar los diferentes géneros por los cuales ha sido clasificada la película | - Todos los géneros están ingresados en una sola linea (en un solo string) <br> - Cada genero esta separado por un espacio <br> - En el caso de Science Fiction, debería estar junto como Science-Fiction. Un humano puede darse cuenta de este error pero la computadora no se da cuenta de esto. Por eso se debe crear una condición o establecer una manera de que se mantengan unidos |
+| homepage              | String (URI)     | Almacenar la pagina web (URL) de la película  | - Existen filas con un valor dentro de este campo, pero existen muchas mas filas sin un valor en este campo <br> - Es posible que no todas las películas tengan una pagina web   |
+| id                    | String => int    | Almacena el valor del id de la pelicula | - No se sabe de que registro pertenece este id <br> - Los valores no estan en orden secuencial <br> - No existen campos vacíos, todas las películas tienen un id ingresado |
 | keywords              | String           | Almacenar diferentes palabras claves (keywords) por las cuales ha sido clasificada la película | Content Cell  |
 | original_language     | String           | Almacenar el lenguaje original en el que la película fue grabada en  | Content Cell  |
 | original_title        | String           | Almacenar el titulo original de la pelicula   | Content Cell  |

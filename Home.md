@@ -10,7 +10,10 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 
 | Nombre de la Columna  | Tipo             | Proposito     | Observaciones |
 | -------------         | -------------    | ------------- | ------------- |
-| index                 | String => int    | Enumerar las diferentes filas / entradas en orden secuencial de 1 en 1 empezando desde el valor 0 | Content Cell  |
+| index                 | String => int    | Enumerar las diferentes filas / entradas en orden secuencial de 1 en 1 empezando desde el valor 0 | * Ningún valor numérico se repite 
+*** * Puede servir como llave primaria
+
+  |
 | budget                | String => int    | Almacenar el numero entero de la cantidad de dinero que se ha invertido y se ha utilizado en la producción de la película  | Content Cell  |
 | genres                | String           | Almacenar los diferentes géneros por los cuales ha sido clasificada la película | Content Cell  |
 | homepage              | String (URI)     | Almacenar la pagina web (URL) de la pelicula  | Content Cell  |
@@ -37,3 +40,4 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 
 
 
+* * 

@@ -119,7 +119,6 @@ val Cast = data
       .map(row => row("cast"))
       .filter(_.nonEmpty)
       .map(StringContext.processEscapes)
-      .take(10) //Use un número limitado para hacer sus pruebas, pero, al final debe analizar todos los datos.
       .map(actorsNames)
       .map(json => Try(Json.parse(json.get)))
       .filter(_.isSuccess)

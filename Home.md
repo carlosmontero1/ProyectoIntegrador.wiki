@@ -50,6 +50,3 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 ## Limpieza
 
 ## Trabajo con base de datos
-
-
-### Sentencias INSERT INTO a través de la librería

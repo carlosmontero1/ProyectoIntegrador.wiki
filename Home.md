@@ -133,7 +133,11 @@ val Cast = data
 
 La columna “crew” fue una columna muy interesante al momento de realizar la limpieza de ella. En este caso, “crew” almacena un arreglo de elemtos JSON. Al abrir el CSV en la aplicación de Numbers, evidenciamos un detalle que nos llama la atención. Los keys de los JSON tienen comillas simples.  <br>
 
+<img width="425" alt="image" src="https://user-images.githubusercontent.com/93013024/216445200-1141e91e-078e-444e-a533-a6d9f548e684.png">
+
 Este problema se hace presente al momento de querer realizar el método parse de la clase Json. Si intentamos realizar un mapeo utilizando el método parse con el String con el que estamos trabajando, data.map(x => x("crew")).map(Json.parse), se produce un error debido a las comillas donde el IDE IntelliJ nos comunica que “esperaba comillas dobles para comenzar el nombre del campo” <br>
+
+<img width="425" alt="image" src="https://user-images.githubusercontent.com/93013024/216445242-a5368a7f-a8a4-4f43-86a1-4d3f07e8cd10.png">
 
 La primera idea que se nos viene a la mente es realizar un mapeo donde se realiza el reemplazo de cada comilla simple por comillas dobles. Ejecutamos data.map(x => x("crew")).map(x => x.replace("\'", "\"")).map(Json.parse) pero nos encontramos con otro error, el cual nos dice “esperaba una coma para separar las entradas de Object”. Al no obtener el resultado esperado, era momento de analizar el código para encontrar el origen del problema así que se realizó un análisis de los datos dentro de la columna “cast”.  <br>
 
@@ -141,7 +145,34 @@ Encontramos dentro de ‘name’ valores de nombres que contenían una comilla s
 
 Se decidio trabajar con el caso de O’ con la expresión (\\s\"(.*?)\",), cuando aparece un apodo con comillas simples en medio de dos nombres se utiliza ([a-z]\\s\"(.*?)\"\\s*[A-Z]) y cuando el apodo con comillas simples aparece al inicio de la cadena, se utiliza (:\\s'\"(.*?)',). <br>
 
+```Scala
+  val pattern: Regex = "(\\s\"(.*?)\",)".r
+  val pattern2: Regex = "([a-z]\\s\"(.*?)\"\\s*[A-Z])".r
+  val pattern3: Regex = "(:\\s'\"(.*?)',)".r
+
+  val patternsTR = List(
+    (pattern2, "\"", "-u0022"),
+    (pattern, "'", "-u0027"),
+    (pattern3, "\"", "-u0022")
+  )
+```
+
 Se creo 3 valores llamados pattern, pattern2 y pattern3 de tipo de dato Regex y el r al final crea un objeto Regex del String que se asigno, el cual es una expresion regular. Se almacena estos valores en una lista de tuplas de de tres elementos donde cada tupla contiene tipos de datos Regex, String, String, los cuales son el pattern, el valor que va a ser reemplazado, y el valor que reemplazara al valor anterior. Es importante notar el orden en el que han sido guardadas los pattern ya que para una limpieza correcta, se debe ejecutar primero el pattern2, seguido por el pattern y finalmente el pattern3. <br>
+
+```Scala
+  def replacePatterns(original: String, patternsTR: List[(Regex, String, String)]) = {
+
+    var txtOr = original
+    for (p <- patternsTR) {
+      for (m <- p._1.findAllIn(txtOr)) {
+        val textOriginal = m
+        val replacementText = m.replace(p._2, p._3)
+        txtOr = txtOr.replace(textOriginal, replacementText)
+      }
+    }
+    txtOr
+  }
+```
 
 Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, que recibira el texto original como String y la lista de tuplas llamada patternsTR. Se guardara en una variable asignada el nombre txtOr el texto original y se realizara un ciclo for donde por cada pattern dentro de la lista de tuplas patternsTR, se realizara otro ciclo for donde por cada valor que se encuentre del Regex respectivo, asignado como m, del pattern del ciclo for, se asignara a un valor llamado textOriginal y se tendra un nuevo valor llamado replacementText que sera asignado el valor de m despues de reemplzar el segundo elemento de la tupla con el tercer valor. Ahora txtOr sera asignado el valor de si mismo despues de reemplazar el textOriginal con el replacementText. Se continua el ciclo for hasta que se realice el mismo procedimiento con todos los patterns y se obtiene el nuevo txtOr. <br>
 

@@ -50,10 +50,20 @@ Creamos un nuevo Scala Objecto Main donde el object Main extends App. Para la le
 ```Scala
 libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10", // lectura
 ```
+```Scala
+import com.github.tototoshi.csv.CSVReader
+```
 
 En un valor llamado reader, abrimos el archivo CSV en la ruta que se encuentra almacenda y utiliza la clase CSVReader para su lectura. En un valor, al cual le asignamos el nombre de data, guardamos la informacion de reader con el metodo de allWithHeaders() para obtener todas las filas como una lista de mapas. Utilizamos el reader.close() para terminar la lectura y cerrar el archivo. <br>
 El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obtener (.get) de la columna que es de tipo de data (key: String), retorna un tipo de dato Option[String]. Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección del mismo tipo de dato que la colección original. 
 
+```Scala
+  val reader = CSVReader.open(new File("/Users/carlosmontero/Desktop/movie_dataset.csv"))
+  val data: List[Map[String, String]] = {
+    reader.allWithHeaders()
+  }
+  reader.close()
+```
  
 ## Análisis exploratorio
 

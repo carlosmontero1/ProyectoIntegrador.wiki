@@ -67,6 +67,12 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
  
 ## Análisis exploratorio
 
+
+
+
+
+## Limpieza
+
 ### Columna Genres
 
 Existen cuatro columnas que debemos limpiar y transformar. Empezamos por la columna “genres” donde podemos encontrar los diferentes géneros de las películas dentro de en un String, separados por un espacio. El objetivo es encontrar la forma de no separar palabras que deben estar unidas, por ejemplo, la palabra Science y la palabra Fiction. Estas dos palabras primero se deben transformar en un solo elemento, ya sea quitando el espacio entre ellos al borrar el espacio o reemplazarlo con un carácter especial como un guion o un guion bajo. En nuestro caso, lo reemplazamos con un guion para que el elemento sea Science-Fiction y asi poder realizar la división de elementos mediante el método Split mediante el espacio en blanco. 
@@ -97,9 +103,5 @@ Se creo 3 valores llamados pattern, pattern2 y pattern3 de tipo de dato Regex y 
 
 Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, que recibira el texto original como String y la lista de tuplas llamada patternsTR. Se guardara en una variable asignada el nombre txtOr el texto original y se realizara un ciclo for donde por cada pattern dentro de la lista de tuplas patternsTR, se realizara otro ciclo for donde por cada valor que se encuentre del Regex respectivo, asignado como m, del pattern del ciclo for, se asignara a un valor llamado textOriginal y se tendra un nuevo valor llamado replacementText que sera asignado el valor de m despues de reemplzar el segundo elemento de la tupla con el tercer valor. Ahora txtOr sera asignado el valor de si mismo despues de reemplazar el textOriginal con el replacementText. Se continua el ciclo for hasta que se realice el mismo procedimiento con todos los patterns y se obtiene el nuevo txtOr. <br>
 
-
-
-
-## Limpieza
 
 ## Trabajo con base de datos

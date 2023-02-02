@@ -71,60 +71,25 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
 
 ### Columnas Numéricas 
 
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Budget](https://user-images.githubusercontent.com/93013024/216448797-2cdc43ef-39e6-44de-9e11-af1b5cc1eca3.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Popularity](https://user-images.githubusercontent.com/93013024/216448801-c8e164cd-d520-4317-a49d-779753ba6fee.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Revenue](https://user-images.githubusercontent.com/93013024/216448802-e3182084-8250-4feb-9d1d-4f06b952e8be.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Runtime](https://user-images.githubusercontent.com/93013024/216448804-51fa1046-50ab-4f8b-a712-1f7098664b14.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Vote_average](https://user-images.githubusercontent.com/93013024/216448805-566b1e6c-6ad9-4098-aed8-2947df1aeb8c.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Vote_count](https://user-images.githubusercontent.com/93013024/216448808-27ebf0ce-0a5e-4ca4-a14a-eb18c24fb12a.png)
+![Budget](https://user-images.githubusercontent.com/93013024/216449230-99518a12-4497-4fa3-ba48-613f371fcf43.png)
+![Popularity](https://user-images.githubusercontent.com/93013024/216449234-344941af-63e0-4feb-ba53-884cd725b118.png)
+![Revenue](https://user-images.githubusercontent.com/93013024/216449237-fb3e5e55-a74e-4283-9b75-53007e451b35.png)
+![Runtime](https://user-images.githubusercontent.com/93013024/216449239-6f809082-948a-4bb7-8e04-e043a88d58c3.png)
+![Vote_average](https://user-images.githubusercontent.com/93013024/216449241-bba0bb67-9c3c-4401-aa1a-4051ae4462ea.png)
+![Vote_count](https://user-images.githubusercontent.com/93013024/216449244-4e487128-a82c-4470-bf3c-1a61bbe47d38.png)
 
+### Columnas No Numéricas
 
-### Columnas No Numéricas 
-
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Gender2](https://user-images.githubusercontent.com/93013024/216447119-43ed5f34-80f7-424a-b8e1-1eedb81d2973.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Genres](https://user-images.githubusercontent.com/93013024/216447128-94661603-9b6f-45c5-a1d2-1d1c68a77efd.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Keywords](https://user-images.githubusercontent.com/93013024/216447131-771ad4d2-976e-4fee-ab07-66ab55f52951.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Production_companiesTop10](https://user-images.githubusercontent.com/93013024/216447133-50e9e4b0-bd12-4bd9-bd17-535fe3e060be.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Production_countriesTop10](https://user-images.githubusercontent.com/93013024/216447135-def66272-168a-4e1a-ad89-9c40008e6552.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Spoken_languagesTop10](https://user-images.githubusercontent.com/93013024/216447136-02055054-b166-4d88-89e8-be707fb1c53b.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Status](https://user-images.githubusercontent.com/93013024/216447139-5614401c-e587-468f-bde7-82d45709c6c7.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Title](https://user-images.githubusercontent.com/93013024/216447142-2263b856-15ac-4248-8e27-bf92a1d3c73d.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Top5Deparments](https://user-images.githubusercontent.com/93013024/216447145-e7dd1ba0-b480-4f2b-88bb-298187e49754.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
-![Year](https://user-images.githubusercontent.com/93013024/216447149-72813b1c-6faa-4860-9bc6-5095f7dba64c.png)
-<br>
------------------------------------------------------------------------------------------------------------------------
+![Gender2](https://user-images.githubusercontent.com/93013024/216449327-3c5511f2-9cca-43e1-988a-b5e012d4dc31.png)
+![Genres](https://user-images.githubusercontent.com/93013024/216449329-057b5ce2-112b-45a3-91d5-712b3c9b2c7d.png)
+![Keywords](https://user-images.githubusercontent.com/93013024/216449336-6f7e9152-7e9f-416c-81ed-fe056b5f53c3.png)
+![Production_companiesTop10](https://user-images.githubusercontent.com/93013024/216449338-7458d18b-56c5-4052-981d-4ca8f74f9136.png)
+![Production_countriesTop10](https://user-images.githubusercontent.com/93013024/216449340-93364780-00cb-4e58-8b65-f837043f9079.png)
+![Spoken_languagesTop10](https://user-images.githubusercontent.com/93013024/216449341-5ceaf0be-7ad0-44fd-8cc8-1c3c95c3d769.png)
+![Status](https://user-images.githubusercontent.com/93013024/216449343-a593d77d-4272-4784-8c99-30e0496aefd1.png)
+![Title](https://user-images.githubusercontent.com/93013024/216449346-554756a8-d9a0-46d1-a9d2-aa9d0a51c6e2.png)
+![Top5Deparments](https://user-images.githubusercontent.com/93013024/216449351-4c14c0fd-640d-499a-9453-1c2ae92b8451.png)
+![Year](https://user-images.githubusercontent.com/93013024/216449353-25b6e879-b391-49ea-862e-cf8a94c96431.png)
 
 ## Limpieza
 

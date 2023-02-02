@@ -48,7 +48,7 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 Creamos un nuevo Scala Objecto Main donde el object Main extends App. Para la lectura del archivo move_dataset.csv con el cual vamos a realizar todos los pasos, agregamos la dependencia de scala-csv de tototoshi en Github y dentro del Main, importamos el CSVReader de tototoshi.csv, proveniente de Github. <br>
 
 ```Scala
-libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10", // lectura
+libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10" // lectura CSV
 ```
 ```Scala
 import com.github.tototoshi.csv.CSVReader

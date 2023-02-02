@@ -69,6 +69,10 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
 
 ### Gráficos
 
+### Columnas Numéricas 
+
+### Columnas No Numéricas 
+
 ![Gender2](https://user-images.githubusercontent.com/93013024/216447119-43ed5f34-80f7-424a-b8e1-1eedb81d2973.png)
 <br>
 -----------------------------------------------------------------------------------------------------------------------
@@ -215,7 +219,6 @@ Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, qu
     .map(text => Try(Json.parse(text)))
     .filter(_.isSuccess)
 ```
-
 
 ## Trabajo con base de datos
 

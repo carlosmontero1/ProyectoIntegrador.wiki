@@ -6,7 +6,9 @@ Integrantes:
 * Isaac Quezada
 * Felipe Jimenez 
 
-## Tabla de Datos
+## Descripción de los datos
+
+### Tabla de Datos
 
 El .CSV es de tipo de dato **Map[String, String]**
 
@@ -41,3 +43,13 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 | crew                  | String => JSON   | Almacena el name (nombre), gender (genero), department (departamento), job (posición de trabajo), credit_id (id de crédito) y id (id)  | - Existe genero y tiene valores de 0, 1 y 2, se necesita mas contexto para entender que significa cada número <br> - En vez de ", el Json tiene ' <br>  |
 | director              | String           | Almacena el nombre del directo de la película  | - Solo existe un director en cada fila <br> - Se repiten los directores mas populares <br> - A diferencia de cast, no es necesario separar los nombres/apellidos ya que solamente existe un nombre por fila así que se trabaja a toda la fila como un valor <br> -Así como la columna cast, director también usa caracteres especiales |
 
+## Lectura del CSV
+
+## Análisis exploratorio
+
+## Limpieza
+
+## Trabajo con base de datos
+
+
+### Sentencias INSERT INTO a través de la librería

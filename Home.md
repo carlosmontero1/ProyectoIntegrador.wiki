@@ -189,3 +189,5 @@ Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, qu
 
 
 ## Trabajo con base de datos
+
+

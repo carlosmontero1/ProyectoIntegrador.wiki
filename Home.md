@@ -48,10 +48,10 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 Creamos un nuevo Scala Objecto Main donde el object Main extends App. Para la lectura del archivo move_dataset.csv con el cual vamos a realizar todos los pasos, agregamos la dependencia de scala-csv de tototoshi en Github y dentro del Main, importamos el CSVReader de tototoshi.csv, proveniente de Github. <br>
 
 ```Scala
-libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10" // lectura CSV
+  libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10" // lectura CSV
 ```
 ```Scala
-import com.github.tototoshi.csv.CSVReader
+  import com.github.tototoshi.csv.CSVReader
 ```
 
 En un valor llamado reader, abrimos el archivo CSV en la ruta que se encuentra almacenda y utiliza la clase CSVReader para su lectura. En un valor, al cual le asignamos el nombre de data, guardamos la informacion de reader con el metodo de allWithHeaders() para obtener todas las filas como una lista de mapas. Utilizamos el reader.close() para terminar la lectura y cerrar el archivo. <br>
@@ -76,6 +76,16 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
 ### Columna Genres
 
 Existen cuatro columnas que debemos limpiar y transformar. Empezamos por la columna “genres” donde podemos encontrar los diferentes géneros de las películas dentro de en un String, separados por un espacio. El objetivo es encontrar la forma de no separar palabras que deben estar unidas, por ejemplo, la palabra Science y la palabra Fiction. Estas dos palabras primero se deben transformar en un solo elemento, ya sea quitando el espacio entre ellos al borrar el espacio o reemplazarlo con un carácter especial como un guion o un guion bajo. En nuestro caso, lo reemplazamos con un guion para que el elemento sea Science-Fiction y asi poder realizar la división de elementos mediante el método Split mediante el espacio en blanco. 
+
+```Scala
+  val Genre = data
+    .flatMap(x => x.get("genres"))
+    .filter(_.nonEmpty)
+    .map(x => x.replace("Science Fiction", "Science-Fiction"))
+    .flatMap(x => x.split(" "))
+    .distinct
+    .sorted
+```
 
 ### Columna Cast
 

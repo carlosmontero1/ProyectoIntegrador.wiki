@@ -44,16 +44,23 @@ Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección d
 | director              | String           | Almacena el nombre del directo de la película  | - Solo existe un director en cada fila <br> - Se repiten los directores mas populares <br> - A diferencia de cast, no es necesario separar los nombres/apellidos ya que solamente existe un nombre por fila así que se trabaja a toda la fila como un valor <br> -Así como la columna cast, director también usa caracteres especiales |
 
 ## Lectura del CSV
+
 Creamos un nuevo Scala Objecto Main donde el object Main extends App. Para la lectura del archivo move_dataset.csv con el cual vamos a realizar todos los pasos, agregamos la dependencia de scala-csv de tototoshi en Github y dentro del Main, importamos el CSVReader de tototoshi.csv, proveniente de Github. <br>
+
+```libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10", // lectura```
+
 En un valor llamado reader, abrimos el archivo CSV en la ruta que se encuentra almacenda y utiliza la clase CSVReader para su lectura. En un valor, al cual le asignamos el nombre de data, guardamos la informacion de reader con el metodo de allWithHeaders() para obtener todas las filas como una lista de mapas. Utilizamos el reader.close() para terminar la lectura y cerrar el archivo. <br>
 El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obtener (.get) de la columna que es de tipo de data (key: String), retorna un tipo de dato Option[String]. Es por esto que utilizamos un (.flatMap) el cual devuelve una nueva colección del mismo tipo de dato que la colección original. 
 
  
 ## Análisis exploratorio
+
 ### Columna Genres
+
 Existen cuatro columnas que debemos limpiar y transformar. Empezamos por la columna “genres” donde podemos encontrar los diferentes géneros de las películas dentro de en un String, separados por un espacio. El objetivo es encontrar la forma de no separar palabras que deben estar unidas, por ejemplo, la palabra Science y la palabra Fiction. Estas dos palabras primero se deben transformar en un solo elemento, ya sea quitando el espacio entre ellos al borrar el espacio o reemplazarlo con un carácter especial como un guion o un guion bajo. En nuestro caso, lo reemplazamos con un guion para que el elemento sea Science-Fiction y asi poder realizar la división de elementos mediante el método Split mediante el espacio en blanco. 
 
 ### Columna Cast
+
 En el caso de la columna “cast”, tuvimos la misma idea de separar por los espacios, los nombres y apellidos de los cast members. Al analizar los valores ingresados en la columna, nos dimos cuenta de que no hay un estándar para el ingreso de nombres, por ejemplo, nombre y apellido. Existen casos donde actores tienen ingresados su primer y seguno nombre, junto con el apellido. Es por esto por lo que la división de elementos mediante el espacio en blanco no sería una opción viable debido a que un nombre puede estar formado por un nombre, dos, o una combinación con sus apellidos. Es por esto que se utilizó una herramienta llamada Topics Extraction perteneciente a Meaning Cloud el cual nos permite extraer información sobre entidades dentro de un cuerpo de texto, tal como las personas que se encuentran en la columna “cast”.  <br>
 
 Primero, ingresamos a la página oficial de Meaning Cloud, donde creamos una cuenta utilizando nuestro correo electrónico institucional donde nos otorga un License Key, el mismo que utilizaremos como nuestro API Key para utilizar la herramienta Topics Extraction que mencionamos anteriormente.  <br>
@@ -77,8 +84,6 @@ Se decidio trabajar con el caso de O’ con la expresión (\\s\"(.*?)\",), cuand
 Se creo 3 valores llamados pattern, pattern2 y pattern3 de tipo de dato Regex y el r al final crea un objeto Regex del String que se asigno, el cual es una expresion regular. Se almacena estos valores en una lista de tuplas de de tres elementos donde cada tupla contiene tipos de datos Regex, String, String, los cuales son el pattern, el valor que va a ser reemplazado, y el valor que reemplazara al valor anterior. Es importante notar el orden en el que han sido guardadas los pattern ya que para una limpieza correcta, se debe ejecutar primero el pattern2, seguido por el pattern y finalmente el pattern3. <br>
 
 Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, que recibira el texto original como String y la lista de tuplas llamada patternsTR. Se guardara en una variable asignada el nombre txtOr el texto original y se realizara un ciclo for donde por cada pattern dentro de la lista de tuplas patternsTR, se realizara otro ciclo for donde por cada valor que se encuentre del Regex respectivo, asignado como m, del pattern del ciclo for, se asignara a un valor llamado textOriginal y se tendra un nuevo valor llamado replacementText que sera asignado el valor de m despues de reemplzar el segundo elemento de la tupla con el tercer valor. Ahora txtOr sera asignado el valor de si mismo despues de reemplazar el textOriginal con el replacementText. Se continua el ciclo for hasta que se realice el mismo procedimiento con todos los patterns y se obtiene el nuevo txtOr. <br>
-
-
 
 
 

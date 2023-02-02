@@ -95,7 +95,40 @@ Primero, ingresamos a la página oficial de Meaning Cloud, donde creamos una cue
 
 Segundo, dentro de nuestro Main en Scala, creamos una función definida con el nombre de actorsNames donde le enviaremos el String de los nombres de “cast”, de ahí se hace una solicitud utilizando requests, lo cual devolverá el resultado que será almacenado en el valor response. Introducimos nuestro API Key, el texto que enviamos es el String que le asignamos el nombre dataRaw. Escogimos que la función tenga un tiempo de espera de 500ms y si la respuesta es 200, significa el texto tuvo una respuesta con un Option, caso contrario, se devolverá un Option vacio. <br>
 
-El resultado de la separación de nombres será almacenado en un valor con el nombre de cast, donde utilizaremos el valor data creado al inicio para la lectura del CSV.  Realizamos un mapeo donde obtenemos la cada fila de “cast” para asi tener una lista de tipo de dato String. Se realiza un filtro con la condición de que los String no esten vacíos. Despues, se soluciona el problema de valores de Unicode characters realizando un mapeo para procesar secuencias de escapes mediante processEscapes utilizando la clase StringContext. Ahora es el momento donde utilizamos la función definida actorsNames realizando un mapeo de cada String en la Lista al enviar el String como parámetro de la función.   <br>
+```Scala
+  def actorsNames(dataRaw: String): Option[String] = {
+    val response: Response = requests
+      .post("http://api.meaningcloud.com/topics-2.0",
+        data = Map("key" -> "1f53fad65cf65815811ac6ff5bdc8c49",
+          "lang" -> "en",
+          "txt" -> dataRaw,
+          "tt" -> "e"),
+        headers = Map("content-type" -> "application/x-www-form-urlencoded"))
+    Thread.sleep(500)
+    if (response.statusCode == 200) {
+      Option(response.text)
+    } else
+      Option.empty
+  }
+```
+
+El resultado de la separación de nombres será almacenado en un valor con el nombre de cast, donde utilizaremos el valor data creado al inicio para la lectura del CSV.  Realizamos un mapeo donde obtenemos la cada fila de “cast” para asi tener una lista de tipo de dato String. Se realiza un filtro con la condición de que los String no esten vacíos. Despues, se soluciona el problema de valores de Unicode characters realizando un mapeo para procesar secuencias de escapes mediante processEscapes utilizando la clase StringContext. Ahora es el momento donde utilizamos la función definida actorsNames realizando un mapeo de cada String en la Lista al enviar el String como parámetro de la función. <br>
+
+```Scala
+val Cast = data
+      .map(row => row("cast"))
+      .filter(_.nonEmpty)
+      .map(StringContext.processEscapes)
+      .take(10) //Use un número limitado para hacer sus pruebas, pero, al final debe analizar todos los datos.
+      .map(actorsNames)
+      .map(json => Try(Json.parse(json.get)))
+      .filter(_.isSuccess)
+      .map(_.get)
+      .flatMap(json => json("entity_list").as[JsArray].value)
+      .map(_("form"))
+      .map(data => data.as[String])
+      .toSet // Para elimnar duplicados
+```
 
 ### Crew
 

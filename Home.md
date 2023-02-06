@@ -219,4 +219,52 @@ Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, qu
 
 ## Trabajo con base de datos
 
+Existen dos maneras en las que podemos poblar nuestra base de datos. Es posible crear las tablas desde MySQL WORKBENCH, pero nuestro equipo ha decidido crear las tablas desde el entorno IntelliJ, ademas de la creación de scripts SQL donde las sentencias fueron creadas desde Scala. 
 
+### Creación  de tablas
+
+Para la creación de las tablas, nos basamos en nuestros modelos conceptuales, lógicos y físicos.
+
+Realizamos la importación de ScalikeJDBC
+
+```Scala
+import scalikejdbc._
+```
+
+Nos conectamos a la base de datos utilizando el siguiendo código.
+
+```Scala
+  Class.forName("com.mysql.cj.jdbc.Driver")
+  ConnectionPool.singleton("jdbc:mysql://localhost:3306/MoviesTaller", "root", "PASSWORD")
+  implicit val session: DBSession = AutoSession
+``` 
+
+Colocamos nuestra contraseña donde dice PASSWORD y asi conectarnos a nuestra base de datos.
+
+Creamos una sentencia SQL, con el nombre de la respectiva tabla, sus columnas y respectivos typos de datos y tamaño de cada columna. Especificamos llaves primarias y foráneas. Finalmente utilizamos el método stripMargin para formatear el texto al eliminar el | y espacios en blancos después de el carácter. Utilizamos el método update.apply() para ejecutar la sentencia SQL y crear la tabla.
+
+```Scala
+  val newTableMovie =
+    sql"""
+         |CREATE TABLE Movie (
+         |    `index` int,
+         |    budget bigint,
+         |    homepage varchar(255),
+         |    idMovie int PRIMARY KEY,
+         |    name_original_language varchar(255),
+         |    original_title varchar(255),
+         |    overview TEXT,
+         |    popularity double,
+         |    release_date varchar(255),
+         |    revenue bigint,
+         |    runtime double,
+         |    nameStatus varchar(255),
+         |    tagline varchar(255),
+         |    title varchar(255),
+         |    vote_average double,
+         |    vote_count int,
+         |    nameDirector varchar(255)
+         |);""".stripMargin
+      .update
+      .apply()
+```

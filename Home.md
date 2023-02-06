@@ -82,7 +82,10 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
 ![RevenueIntervals](https://user-images.githubusercontent.com/93013024/216855261-8a9f979f-b0b5-414a-b0a7-637faf2642c7.png)
 ![RuntimeIntervals](https://user-images.githubusercontent.com/93013024/216855262-89e0c2c0-d5bf-4a5a-8008-bca996bccff4.png)
 ![Vote_countIntervals](https://user-images.githubusercontent.com/93013024/216855263-d3cb6bec-f2d7-4ad7-bb1f-eb1503de759e.png)
-
+![homepageIsEmpty](https://user-images.githubusercontent.com/93013024/216855321-66320f6e-81dc-4dd0-b4e4-9be302b0aad8.png)
+![isEmpty](https://user-images.githubusercontent.com/93013024/216855322-865a5623-1b8a-4df3-a48d-4c134a9fca3f.png)
+![keywordsIsEmpty](https://user-images.githubusercontent.com/93013024/216855324-e38d52a9-ac60-42a4-b0c5-c7a7adaee71d.png)
+![taglineIsEmpty](https://user-images.githubusercontent.com/93013024/216855327-12bdfcfa-f219-42d0-817e-472a810e16bf.png)
 
 
 ### Columnas No Numéricas

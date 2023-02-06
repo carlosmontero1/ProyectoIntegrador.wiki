@@ -101,7 +101,6 @@ Para el promedio realizamos un flatMap(x => x.get("budget")) y filter que no est
 ![Production_countriesTop10](https://user-images.githubusercontent.com/93013024/217073157-4a31753d-97fa-461a-85cc-65a9895f7774.png)
 ![Spoken_languagesTop10](https://user-images.githubusercontent.com/93013024/217073160-d79c1433-0648-47b4-a9f2-67d45fa12e2c.png)
 ![Status](https://user-images.githubusercontent.com/93013024/217073163-b7b7516a-540b-4513-a067-6b17d3123e72.png)
-![Title](https://user-images.githubusercontent.com/93013024/217073168-117f360a-e846-47a8-85e1-a557ae590dfe.png)
 ![Top5Deparments](https://user-images.githubusercontent.com/93013024/217073171-bb4eae96-764a-4022-bd74-d2cdbafc668c.png)
 ![TopAños](https://user-images.githubusercontent.com/93013024/217073177-40c0eed7-9e35-4198-9e56-aa0343a63341.png)
 ![Year](https://user-images.githubusercontent.com/93013024/217073181-84496efa-7161-41f1-b569-5c0346ec14cf.png)

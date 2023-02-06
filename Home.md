@@ -168,6 +168,7 @@ Para utilizar la la función, partimos de nuestro val Data donde es necesario ha
 
 Observaciones:
 * Existen títulos repetidos, los cuales fueron encontrados mediante un filtro donde después de agrupar los títulos, filtramos que la cantidad de apariciones se mayor a 1 y lo guardamos en un `val repeatedTitles = titleGroupBy.filter(_._2 > 1).` Como resultado obtuvimos "Out of the Blue", "The Host" y "Batman"
+* En la columna de keywords, existían casos en los que debíamos reemplazar ciertas palabras que tenían espacios entre ellos con un guion, o palabras de unión como and, or, on, of, etc… con un guion antes y después de ellos. Despues se realiza un flatMap donde se realiza un Split según los espacios en blanco.  
 
 Para las columnas JSON utilizamos la siguiente función:
 

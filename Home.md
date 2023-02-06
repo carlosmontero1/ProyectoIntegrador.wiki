@@ -77,6 +77,11 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
 ![Top10RuntimeMovies](https://user-images.githubusercontent.com/93013024/216855206-3bf2112d-5e5d-4edc-adf7-7a1157d183f6.png)
 ![Top10Vote_averageMovies](https://user-images.githubusercontent.com/93013024/216855208-34087fcc-199b-4971-b763-06f2a0022bef.png)
 ![Top10Vote_countMovies](https://user-images.githubusercontent.com/93013024/216855209-b0659ed0-69d0-42d6-88f3-176f147c912c.png)
+![BudgetIntervals](https://user-images.githubusercontent.com/93013024/216855257-8ff677f9-64b0-4ceb-81fc-9fdccc152a01.png)
+![PopularityIntervals](https://user-images.githubusercontent.com/93013024/216855258-0aae4cb8-f74f-4eb3-bf97-eabbd65734f4.png)
+![RevenueIntervals](https://user-images.githubusercontent.com/93013024/216855261-8a9f979f-b0b5-414a-b0a7-637faf2642c7.png)
+![RuntimeIntervals](https://user-images.githubusercontent.com/93013024/216855262-89e0c2c0-d5bf-4a5a-8008-bca996bccff4.png)
+![Vote_countIntervals](https://user-images.githubusercontent.com/93013024/216855263-d3cb6bec-f2d7-4ad7-bb1f-eb1503de759e.png)
 
 
 

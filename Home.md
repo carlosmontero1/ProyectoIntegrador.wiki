@@ -129,16 +129,21 @@ Observaciones:
 * Dependiendo de que tan amplia es la diferencia entre valores de distintas columnas, modificamos el valor desde donde parten los valores en yBounds del BarChart.
 * Dependiendo de que tan amplia es la diferencia, en algunos casos aplicamos la raíz cubica para mostrar los resultados en base 3. Al calcular valores, como por ejemplo las cantidades de intervalos en budget, aplicamos cbrt los valores calculados.
 
-![Gender2](https://user-images.githubusercontent.com/93013024/217073136-a764fb3d-fcf4-47e5-92c3-0dd59884d7c3.png)
-![Genres](https://user-images.githubusercontent.com/93013024/217073143-cae45d02-0db2-45db-b9dc-79a3ba42ba8f.png)
-![Keywords](https://user-images.githubusercontent.com/93013024/217073150-abbff46c-f278-44bc-9522-035482324945.png)
-![Production_companiesTop10](https://user-images.githubusercontent.com/93013024/217073154-63b70156-a630-4b73-b485-7d6bb5603681.png)
-![Production_countriesTop10](https://user-images.githubusercontent.com/93013024/217073157-4a31753d-97fa-461a-85cc-65a9895f7774.png)
-![Spoken_languagesTop10](https://user-images.githubusercontent.com/93013024/217073160-d79c1433-0648-47b4-a9f2-67d45fa12e2c.png)
-![Status](https://user-images.githubusercontent.com/93013024/217073163-b7b7516a-540b-4513-a067-6b17d3123e72.png)
-![Top5Deparments](https://user-images.githubusercontent.com/93013024/217073171-bb4eae96-764a-4022-bd74-d2cdbafc668c.png)
-![TopAños](https://user-images.githubusercontent.com/93013024/217073177-40c0eed7-9e35-4198-9e56-aa0343a63341.png)
-![Year](https://user-images.githubusercontent.com/93013024/217073181-84496efa-7161-41f1-b569-5c0346ec14cf.png)
+![Top10BudgetMovies](https://user-images.githubusercontent.com/93013024/217103329-b7ab59e3-7ad3-4065-ae55-9745e5e95e34.png)
+![Top10PopularityMovies](https://user-images.githubusercontent.com/93013024/217103332-60d91a5b-594c-4606-828b-5d444721751e.png)
+![Top10RevenueMovies](https://user-images.githubusercontent.com/93013024/217103335-ed1b5857-ad53-45be-a918-e07211f21251.png)
+![Top10RuntimeMovies](https://user-images.githubusercontent.com/93013024/217103336-e08beedd-5506-41c9-986f-de55bc8390fe.png)
+![Top10Vote_averageMovies](https://user-images.githubusercontent.com/93013024/217103339-26d1ecef-6093-4766-81ac-4b4f24849161.png)
+![BudgetIntervals](https://user-images.githubusercontent.com/93013024/217103362-7de9b4fc-0f9a-4012-ac37-75d93dd6436c.png)
+![PopularityIntervals](https://user-images.githubusercontent.com/93013024/217103365-b8978f0d-58b0-4254-8883-d98e5357793e.png)
+![RevenueIntervals](https://user-images.githubusercontent.com/93013024/217103368-efa1dcef-7752-4e24-a192-64de38250c8b.png)
+![RuntimeIntervals](https://user-images.githubusercontent.com/93013024/217103370-08284c54-4224-4002-9151-3d0ec83755bb.png)
+![Top10Vote_countMovies](https://user-images.githubusercontent.com/93013024/217103374-34f0e5dd-97db-4e01-85ed-3581b5097748.png)
+![Vote_countIntervals](https://user-images.githubusercontent.com/93013024/217103377-1836398b-00ff-47e8-bc35-de960181c25f.png)
+![isEmpty](https://user-images.githubusercontent.com/93013024/217103448-581025d3-cb3c-4101-8370-2afd8d5d5c48.png)
+![homepageIsEmpty](https://user-images.githubusercontent.com/93013024/217103470-6e0881d9-28bb-42d1-9056-c922c953a05b.png)
+![keywordsIsEmpty](https://user-images.githubusercontent.com/93013024/217103478-5ef262f3-39a6-45aa-a50d-7edaf748d40d.png)
+![taglineIsEmpty](https://user-images.githubusercontent.com/93013024/217103482-af4ce084-11ce-4e7b-9db5-eb15d36f9288.png)
 
 ### Columnas No Numéricas
 
@@ -189,21 +194,16 @@ Se realiza el método parse de la clase Json, después realizamos la agrupación
   val top10Production_companies = production_companiesGroupBy.take(10)
 ```
 
-![Top10BudgetMovies](https://user-images.githubusercontent.com/93013024/217073368-15be16bd-5d1f-4ee0-b55e-a8c8bc87a8d8.png)
-![Top10PopularityMovies](https://user-images.githubusercontent.com/93013024/217073376-8206949c-4a73-4e24-b46f-251bcac07d19.png)
-![Top10RevenueMovies](https://user-images.githubusercontent.com/93013024/217073381-c080c3c5-ccf4-49f2-95e0-f4ddb0378053.png)
-![Top10RuntimeMovies](https://user-images.githubusercontent.com/93013024/217073384-12fb4576-64e6-4ecd-a250-07f0fa8f07f7.png)
-![Top10Vote_averageMovies](https://user-images.githubusercontent.com/93013024/217073386-d77a27e7-a385-4a91-a69e-8ff096efb362.png)
-![BudgetIntervals](https://user-images.githubusercontent.com/93013024/217073411-b8a6b2bb-7f26-4c73-806d-30b9e129a47e.png)
-![PopularityIntervals](https://user-images.githubusercontent.com/93013024/217073418-a52bc44f-231d-4f3f-ae0b-2c517d95ee80.png)
-![RevenueIntervals](https://user-images.githubusercontent.com/93013024/217073421-865910d1-0f30-49c4-838f-ddc007fb2586.png)
-![RuntimeIntervals](https://user-images.githubusercontent.com/93013024/217073423-e5af420d-6c05-4c26-a1d4-c949b11293c4.png)
-![Top10Vote_countMovies](https://user-images.githubusercontent.com/93013024/217073427-3cd506a7-a438-4e8b-8bfb-ad888f28d0c8.png)
-![Vote_countIntervals](https://user-images.githubusercontent.com/93013024/217073428-8c95fb89-0e3b-46c3-863a-8407a7e2708f.png)
-![isEmpty](https://user-images.githubusercontent.com/93013024/217073437-b1b71c83-cb04-47df-95f8-68441716c87c.png)
-![homepageIsEmpty](https://user-images.githubusercontent.com/93013024/217073484-03aff6dc-b017-4ced-b671-1630f7babedd.png)
-![keywordsIsEmpty](https://user-images.githubusercontent.com/93013024/217073491-458c811f-013e-4377-83e2-0376f1672ddc.png)
-![taglineIsEmpty](https://user-images.githubusercontent.com/93013024/217073494-a2123ecd-e34a-4c41-930d-1640d8f3216d.png)
+![Gender2](https://user-images.githubusercontent.com/93013024/217103577-e9d63501-04b9-4ffb-a62d-367855c3f3de.png)
+![Genres](https://user-images.githubusercontent.com/93013024/217103588-0d0de1e4-801a-422c-a7b8-35738315f249.png)
+![Keywords](https://user-images.githubusercontent.com/93013024/217103590-bcdf637a-f220-44aa-ad6e-cd821777ab5a.png)
+![Production_companiesTop10](https://user-images.githubusercontent.com/93013024/217103591-5feb3cc1-a84c-4ae5-842e-ad4e64d355ba.png)
+![Production_countriesTop10](https://user-images.githubusercontent.com/93013024/217103594-97d0ff56-23fb-4c24-b57b-53219bd71eb6.png)
+![Spoken_languagesTop10](https://user-images.githubusercontent.com/93013024/217103598-3a39794d-4bb5-4022-9584-b12e2da413f7.png)
+![Status](https://user-images.githubusercontent.com/93013024/217103625-c6fb368e-10f0-4339-b75e-5a367371187b.png)
+![Top5Deparments](https://user-images.githubusercontent.com/93013024/217103628-ce5c889b-b878-40e6-8356-c2d53efbe435.png)
+![TopAños](https://user-images.githubusercontent.com/93013024/217103632-0c968536-7391-4aed-b183-c7956fa7e0a5.png)
+![Year](https://user-images.githubusercontent.com/93013024/217103636-1570da92-271f-4ffc-adb9-40664078cd6c.png)
 
 ## Limpieza
 

@@ -71,6 +71,29 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
 
 ### Columnas Numéricas 
 
+Para comparar datos de las columnas numéricas, encontramos el máximo, mínimo y promedio de los valores de estos campos. Existen columnas que tienen ingresado el valor 0. Es por esto que se realizo un promedio incluyendo esto valores, y un promedio sin ellos.
+
+Empezamos con el val data donde realizamos un flatMap(x => x.get("budget")) donde budget es el nombre de la columna y filtramos que no exista una fila vacía.
+
+Para encontrar el maximo, utilizamos un .maxBy donde encontramos el valor maximo después de analizar los valores convertidos al tipo de dato de la columna, el cual en este caso fue Int. 
+
+Para el mínimo utilizamos un minBy con el mismo proceso de antes. Pero para el mínimo sin incluir el valor cero, utilizamos el mismo proceso de mínimo pero incluimos otro filter donde obtenemos una nueva lista de valores diferentes a 0.
+
+Para el promedio realizamos un flatMap(x => x.get("budget")) y filter que no este la fila vacía, y mapeamos los datos al tipo de dato double (para poder realizar la division y obtener un valor preciso) y al final .sum para encontrar la suma de la lista. Dividimos por el tamaño de la misma consulta y obtenemos el promedio. Para el promedio sin cero, hacemos el mismo procedimiento, solo que ahora, al dividir, filtramos que las filas no tengan 0 y trabajamos con ese tamaño.
+
+
+```Scala
+  val highestBudget = data.flatMap(x => x.get("budget")).filter(_.nonEmpty).maxBy(x => x.toInt)
+
+  val lowestBudget = data.flatMap(x => x.get("budget")).filter(_.nonEmpty).minBy(x => x.toInt)
+
+  val lowestBudgetSin0 = data.flatMap(x => x.get("budget")).filter(_.nonEmpty).filter(x => x.toInt != 0).minBy(x => x.toInt)
+
+  val promedioConCero = data.flatMap(x => x.get("budget")).filter(_.nonEmpty).map(x => x.toDouble).sum / data.flatMap(x => x.get("budget")).filter(_.nonEmpty).map(x => x.toDouble).size
+
+  val promedioSinCero = data.flatMap(x => x.get("budget")).filter(_.nonEmpty).map(x => x.toDouble).sum / data.flatMap(x => x.get("budget")).filter(_.nonEmpty).filter(x => x.toInt != 0).map(x => x.toDouble).size
+```
+
 ![Top10BudgetMovies](https://user-images.githubusercontent.com/93013024/216855202-909f542f-98f8-4244-943e-b01fdf573b76.png)
 ![Top10PopularityMovies](https://user-images.githubusercontent.com/93013024/216855204-b6a64248-642e-4220-938e-e5fdfc6b6ec3.png)
 ![Top10RevenueMovies](https://user-images.githubusercontent.com/93013024/216855205-3342e452-7eec-460f-8535-a46fae035876.png)

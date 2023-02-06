@@ -71,12 +71,22 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
 
 ### Columnas Numéricas 
 
-![Budget](https://user-images.githubusercontent.com/93013024/216449230-99518a12-4497-4fa3-ba48-613f371fcf43.png)
-![Popularity](https://user-images.githubusercontent.com/93013024/216449234-344941af-63e0-4feb-ba53-884cd725b118.png)
-![Revenue](https://user-images.githubusercontent.com/93013024/216449237-fb3e5e55-a74e-4283-9b75-53007e451b35.png)
-![Runtime](https://user-images.githubusercontent.com/93013024/216449239-6f809082-948a-4bb7-8e04-e043a88d58c3.png)
-![Vote_average](https://user-images.githubusercontent.com/93013024/216449241-bba0bb67-9c3c-4401-aa1a-4051ae4462ea.png)
-![Vote_count](https://user-images.githubusercontent.com/93013024/216449244-4e487128-a82c-4470-bf3c-1a61bbe47d38.png)
+![BudgetIntervals](https://user-images.githubusercontent.com/93013024/216854968-37f019ca-2692-4f53-8118-1a174469a474.png)
+![homepageIsEmpty](https://user-images.githubusercontent.com/93013024/216854970-66c14298-e83e-469a-8a8c-cc289d903e13.png)
+![isEmpty](https://user-images.githubusercontent.com/93013024/216854972-bccb5ffb-7dda-4419-b22b-7260c1993ee4.png)
+![keywordsIsEmpty](https://user-images.githubusercontent.com/93013024/216854973-2374d8f1-ec27-4093-888c-d3108bc17171.png)
+![PopularityIntervals](https://user-images.githubusercontent.com/93013024/216854975-c27e0b32-2981-42aa-bfa9-188adcf85976.png)
+![RevenueIntervals](https://user-images.githubusercontent.com/93013024/216854976-8e442544-0a3c-4659-8d44-d8f67741eb09.png)
+![RuntimeIntervals](https://user-images.githubusercontent.com/93013024/216854978-e00b7710-1887-4549-88a6-5a26f4831204.png)
+![taglineIsEmpty](https://user-images.githubusercontent.com/93013024/216854980-64c77472-73ef-4be0-a3f9-bd2904b9cde4.png)
+![Top10BudgetMovies](https://user-images.githubusercontent.com/93013024/216854982-02b07d65-53b1-4a53-b7a4-d4ba2c766264.png)
+![Top10PopularityMovies](https://user-images.githubusercontent.com/93013024/216854984-237055e9-e7b1-4be1-9e18-add6e2ec70dc.png)
+![Top10RevenueMovies](https://user-images.githubusercontent.com/93013024/216854985-ca60568d-d7d2-4678-8d56-96ec71eafddc.png)
+![Top10RuntimeMovies](https://user-images.githubusercontent.com/93013024/216854986-fd3509e1-f2de-4da2-a43b-189f20480bc8.png)
+![Top10Vote_averageMovies](https://user-images.githubusercontent.com/93013024/216854987-c2651b53-2770-4fab-a74e-20bf91207ffc.png)
+![Top10Vote_countMovies](https://user-images.githubusercontent.com/93013024/216854988-5314ab09-5a6a-460e-8ae5-6bcab85a2526.png)
+![Vote_countIntervals](https://user-images.githubusercontent.com/93013024/216854990-128e8762-605c-47a4-8610-3cf434c3f31c.png)
+
 
 ### Columnas No Numéricas
 

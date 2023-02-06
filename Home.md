@@ -269,158 +269,33 @@ Creamos una sentencia SQL, con el nombre de la respectiva tabla, sus columnas y 
          |);""".stripMargin
       .update
       .apply()
-
-  val newTableStatus =
-    sql"""
-         |CREATE TABLE `Status` (
-         |    nameStatus varchar(100) PRIMARY KEY
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableDirector =
-    sql"""
-         |CREATE TABLE Director (
-         |    nameDirector varchar(100) PRIMARY KEY
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableOriginalLanguage =
-    sql"""
-         |CREATE TABLE original_language (
-         |    name_original_language varchar(100) PRIMARY KEY
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableGenre =
-    sql"""
-         |CREATE TABLE Genre (
-         |	nameGenre varchar(100) PRIMARY KEY
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableMovieGenres =
-    sql"""
-         |CREATE TABLE Movie_Genres (
-         |	idMovie int,
-         |	nameGenre varchar(100),
-	       |  PRIMARY KEY (idMovie, nameGenre),
-         |  FOREIGN KEY (idMovie) REFERENCES Movie(idMovie),
-         |  FOREIGN KEY (nameGenre) REFERENCES Genre(nameGenre)
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableProductionCompanies =
-    sql"""
-         |CREATE TABLE production_companies (
-         |	namePCompany varchar(255),
-         |  idPCompany int PRIMARY KEY
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableMovieProductionCompanies =
-    sql"""
-         |CREATE TABLE Movie_production_companies (
-         |	idMovie int,
-         |	idPCompany int,
-         |  PRIMARY KEY(idMovie, idPCompany),
-         |    FOREIGN KEY (idMovie) REFERENCES Movie(idMovie),
-         |    FOREIGN KEY (idPCompany) REFERENCES production_companies(idPCompany)
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableProductionCountries =
-    sql"""
-         |CREATE TABLE production_countries (
-         |	iso_3166_1 varchar(10) PRIMARY KEY,
-         |  namePCountry varchar(255)
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableMovieProductionCountries =
-    sql"""
-         |CREATE TABLE Movie_production_countries (
-         |	idMovie int,
-         |	iso_3166_1 varchar(10),
-         |	PRIMARY KEY(idMovie, iso_3166_1),
-         |    FOREIGN KEY (idMovie) REFERENCES Movie(idMovie),
-         |    FOREIGN KEY (iso_3166_1) REFERENCES production_countries(iso_3166_1)
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableSpokenLanguages =
-    sql"""
-         |CREATE TABLE spoken_languages (
-         |	iso_639_1 varchar(2) PRIMARY KEY,
-         |  nameSLang varchar(255)
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableMovieSpokenLanguages =
-    sql"""
-         |CREATE TABLE Movie_spoken_langauges (
-         |	idMovie int,
-         |	iso_639_1 varchar(2),
-         |	PRIMARY KEY(idMovie, iso_639_1),
-         |    FOREIGN KEY (idMovie) REFERENCES Movie(idMovie),
-         |    FOREIGN KEY (iso_639_1) REFERENCES spoken_languages(iso_639_1)
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableCast =
-    sql"""
-         |CREATE TABLE `Cast` (
-         |    nameCast varchar(255) PRIMARY KEY
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableMovieCast =
-    sql"""
-         |CREATE TABLE Movie_Cast (
-         |	idMovie int,
-         |	nameCast varchar(100),
-         |	PRIMARY KEY (idMovie, nameCast),
-         |    FOREIGN KEY (idMovie) REFERENCES Movie(idMovie),
-         |    FOREIGN KEY (nameCast) REFERENCES `Cast`(nameCast)
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableCrew =
-    sql"""
-         |CREATE TABLE Crew (
-         |    nameCrew varchar (255),
-         |    gender varchar (255),
-         |    department varchar (255),
-         |    job varchar (255),
-         |    credit_id varchar (255),
-         |    idCrew varchar (255),
-         |    PRIMARY KEY (credit_id)
-         |);""".stripMargin
-      .update
-      .apply()
-
-  val newTableMovieCrew =
-    sql"""
-         |CREATE TABLE Movie_Crew (
-         |	idMovie int,
-         |  credit_id varchar (255),
-         |  PRIMARY KEY (idMovie, credit_id),
-         |    FOREIGN KEY (idMovie) REFERENCES Movie(idMovie),
-         |    FOREIGN KEY (credit_id) REFERENCES Crew(credit_id)
-         |);""".stripMargin
-      .update
-      .apply()
 ```
+
+Tenemos distintas tipos de tablas y relaciones entre ellas. Existen relaciones de uno a muchos y muchos a muchos. Dependiendo de las tablas, en el caso de uno a muchos, debemos crear la tabla (uno) primero, debido a que sirve como llave foránea de la tabla (muchos).
+
+Por eso es que primero creamos las siguientes tablas: Status, Director y original_language.
+
+Seguimos con la tabla Movie que utiliza la llave primaria de las anteriores tablas como llave foránea en sus columnas del mismo nombre.
+
+Después, creamos las tablas de relación muchos a muchos: Genre, production_companies, production_countries, spoken_languages, Cast y Crew.
+
+Finalmente creamos las tablas que se crean a partir de la relación muchos a muchos como: Movie_Genres, Movie_production_companies, Movie_production_countries, Movie_spoken_languages, Movie_Cast y Movie_Crew.
+
+### Inserción de datos
+
+### Opc1: Proceso mediante Lenguaje de Programación​
+
+### Opc2: Script SQL (DDL)
+
+Existen dos maneras de poblar la base de datos.
+
+* Opc1: Proceso mediante Lenguaje de Programación​
+* Opc2: Script SQL (DDL)
+
+Dependiendo de que tipo de tabla queríamos poblar, utilizamos la opción 1 para unas tablas y la opción 2 para otras.
+
+Para las tablas que eran de relación uno a muchos (Status, Director y original_language) hicimos insecion a la base de datos mediante la opción 2. Ademas ingresamos los datos para la tabla Genre mediante script.
+
+
+
 

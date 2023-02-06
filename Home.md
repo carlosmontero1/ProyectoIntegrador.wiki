@@ -107,6 +107,31 @@ Para el promedio realizamos un flatMap(x => x.get("budget")) y filter que no est
 
 ### Columnas No Numéricas
 
+Para las columnas numéricas, es necesario agrupar los valores de cada columna para obtener el tamaño de sus apariciones. Es por esto que creamos una función anónima, la cual es asignada al val groupBy donde se recibe una lista de tipo de dato String. Agrupamos los elementos por cada nombre y obtenemos una tupla con el nombre del elemento, y la lista de todos esos elementos en la lista. Utilizamos el método mapeo para convertir las tuplas en tuplas del nombre del elemento y el tamaño de la lista de elementos. 
+
+```Scala
+  val groupBy = (list: List[String]) => {
+    list.groupBy{
+      x => x
+    }.map{
+      x => (x._1, x._2.size)
+    }
+      .toList
+      .sortBy(_._2)
+      .reverse
+  }
+
+Para utilizar la la función, partimos de nuestro val Data donde es necesario hacer un flatMap(x => x.get("title")) con el nombre de la columna, en este caso utilizamos como ejemplo title, y filtramos que no este vacía la fila. Guardamos los resultados en un val del nombre de la columna y la utilizamos como parámetro de la función groupBy. Obtendremos la lista de filas de tuplas con el elemento y cantidad de apariciones. 
+
+```Scala
+    val title = data
+    .flatMap(x => x.get("title"))
+
+  val titleGroupBy = groupBy(title)
+```
+
+```
+
 ![Top10BudgetMovies](https://user-images.githubusercontent.com/93013024/217073368-15be16bd-5d1f-4ee0-b55e-a8c8bc87a8d8.png)
 ![Top10PopularityMovies](https://user-images.githubusercontent.com/93013024/217073376-8206949c-4a73-4e24-b46f-251bcac07d19.png)
 ![Top10RevenueMovies](https://user-images.githubusercontent.com/93013024/217073381-c080c3c5-ccf4-49f2-95e0-f4ddb0378053.png)

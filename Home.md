@@ -217,11 +217,12 @@ Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, qu
     .filter(_.isSuccess)
 ```
 
+
 ## Trabajo con base de datos
 
 Existen dos maneras en las que podemos poblar nuestra base de datos. Es posible crear las tablas desde MySQL WORKBENCH, pero nuestro equipo ha decidido crear las tablas desde el entorno IntelliJ, ademas de la creación de scripts SQL donde las sentencias fueron creadas desde Scala. 
 
-### Coneccion a Base de Datos
+### Conexión a Base de Datos
 
 Para la creación de las tablas, nos basamos en nuestros modelos conceptuales, lógicos y físicos.
 
@@ -271,7 +272,7 @@ Creamos una sentencia SQL, con el nombre de la respectiva tabla, sus columnas y 
       .apply()
 ```
 
-Tenemos distintas tipos de tablas y relaciones entre ellas. Existen relaciones de uno a muchos y muchos a muchos. Dependiendo de las tablas, en el caso de uno a muchos, debemos crear la tabla (uno) primero, debido a que sirve como llave foránea de la tabla (muchos).
+Tenemos distintas tipos de tablas y relaciones entre ellas. Existen relaciones de uno a muchos y muchos a muchos. Dependiendo de las tablas, en el caso de uno a muchos, debemos crear la tabla (uno) primero, debido a que sirve como llave foránea de la tabla (muchos). No podemos crear una tabla que utiliza referencias a claves foráneas si la tabla en donde las claves foráneas no esta creada primero.
 
 Por eso es que primero creamos las siguientes tablas: Status, Director y original_language.
 
@@ -284,6 +285,49 @@ Finalmente creamos las tablas que se crean a partir de la relación muchos a muc
 ### Inserción de datos
 
 ### Opc1: Proceso mediante Lenguaje de Programación​
+
+Una vez que nos encontramos conectados a la base de datos, utilizamos la función map para obtener una lista de tuplas de 17 elementos, en base a nuestros modelos de base de datos, para obtener una lista de tuplas con los valores requeridos para insertarlos a la tabla. Ademas, como todos los valores son tipo de dato String, los convertimos al tipo de dato de la columna de la tabla que recibe estos valores. Utilizamos x("name") en vez de x.get("name") para obtener el valor asociado con la llave "name". En caso de "runtime" si el valor es vacío, devolvemos un 0.0, y en caso de ser un valor real, devolvemos el valor real. Esto es debido a que no podemos convertir un String a double.
+
+```Scala 
+  val Movie = data
+    .map(x =>
+      (
+        x("index").toInt,
+        x("budget").toLong,
+        x("homepage"),
+        x("id").toInt,
+        x("original_language"),
+        x("original_title"),
+        x("overview"),
+        x("popularity").toDouble,
+        x("release_date"),
+        x("revenue").toLong,
+        x("runtime") match {
+          case valueOfRT if valueOfRT.isEmpty => 0.0
+          case valueOfRT => valueOfRT.toDouble
+        },
+        x("status"),
+        x("tagline"),
+        x("title"),
+        x("vote_average").toDouble,
+        x("vote_count").toInt,
+        x("director")
+      ))
+```
+
+En cuestión a los JSON, hicimos un flatMap(_.get("nombreJSON")) para obtener una lista de String, el cual aplicamos map(Json.parse) y después un flatMap(_.as[List[JsValue]]) para obtener una lista de valores JsValue. Mapeamos todo a una tupla con "name" como String y "id" como Int. Escogemos los distintos y ordenamos por el segundo elemento de la tupla, "id".
+
+```Scala
+  val production_companies = data
+    .flatMap(_.get("production_companies"))
+    .map(Json.parse)
+    .flatMap(_.as[List[JsValue]])
+    .map(x => (x("name").as[String], x("id").as[Int]))
+    .distinct
+    .sortBy(_._2)
+```
+
+Para insertar los datos, como ejemplo utilizando el val Movie mostrado anteriormente, creamos un val newRowMovie donde guardamos el mapeo de Movie donde cada valor es insertado en una sentencia INSERT para ingresar los datos en la tabla Movie y especificamos a que columnas vamos a ingresar datos, seguido por VALUES y los valores que están dentro de la tupla.
 
 ```Scala
   val newRowMovie = Movie.map(x =>
@@ -298,8 +342,26 @@ Finalmente creamos las tablas que se crean a partir de la relación muchos a muc
 
 ### Opc2: Script SQL (DDL)
 
+Obtenemos los valores de original_language y los guardamos en un val llamado del mismo nombre al realizar un flatMap(x => x.get("original_language")) donde filtramos que la fila no este vacía. Seleccionamos los valores distintos y los ponemos en orden alfabético.
+
 ```Scala
-  SQL_INSERT_PATTERN_Original_language =
+  val original_language = data
+    .flatMap(x => x.get("original_language"))
+    .filter(_.nonEmpty)
+    .distinct
+    .sorted
+```
+
+Guardamos el val con el INSERT PATTERN en SQL de original_language y colocamos entre """ """ la sentencia especificando el nombre de la tabla y el nombre de la columna seguido por VALUES y ('%s') para guardar el lugar para un valor String que ser insertado después.
+
+Creamos un nuevo val llamado scriptDataOriginal_language donde se realiza un mapeo de original_language donde es aplicado el formatLocal a cada fila de original_language, con Locale.US para formatear el String, para reemplazar ('%s') con el valor de String.
+
+Despues, se crea un nuevo objeto File con el nombre original_language.sql en la dirección especificada. Si ya se existe en el sistema, es eliminada para que el nuevo File pueda ser creado.
+
+Finalmente para cada scriptFileOriginal_language, se realiza un mapeo para escribir dentro del File e insertar cada fila. Se crea un nuevo File si no existe y se utiliza append para agregar la fila en el File.
+
+```Scala
+  val SQL_INSERT_PATTERN_Original_language =
     """INSERT INTO `original_language` (`name_original_language`)
       |VALUES
       |('%s');
@@ -330,8 +392,5 @@ Existen dos maneras de poblar la base de datos.
 
 Dependiendo de que tipo de tabla queríamos poblar, utilizamos la opción 1 para unas tablas y la opción 2 para otras.
 
-Para las tablas que eran de relación uno a muchos (Status, Director y original_language) hicimos insecion a la base de datos mediante la opción 2. Ademas ingresamos los datos para la tabla Genre mediante script.
-
-
-
+Para las tablas que eran de relación uno a muchos (Status, Director y original_language) hicimos inserción a la base de datos mediante la opción 2. Ademas, ingresamos los datos para la tabla Genre mediante script.
 

@@ -73,13 +73,13 @@ El CSV es de tipo de dato Map[String, String]. Al realizar un mapeo (.map) y obt
 
 Para comparar datos de las columnas numéricas, encontramos el máximo, mínimo y promedio de los valores de estos campos. Existen columnas que tienen ingresado el valor 0. Es por esto que se realizo un promedio incluyendo esto valores, y un promedio sin ellos.
 
-Empezamos con el val data donde realizamos un flatMap(x => x.get("budget")) donde budget es el nombre de la columna y filtramos que no exista una fila vacía.
+Empezamos con el val data donde realizamos un `flatMap(x => x.get("budget"))` donde budget es el nombre de la columna y filtramos que no exista una fila vacía.
 
 Para encontrar el maximo, utilizamos un .maxBy donde encontramos el valor maximo después de analizar los valores convertidos al tipo de dato de la columna, el cual en este caso fue Int. 
 
 Para el mínimo utilizamos un minBy con el mismo proceso de antes. Pero para el mínimo sin incluir el valor cero, utilizamos el mismo proceso de mínimo pero incluimos otro filter donde obtenemos una nueva lista de valores diferentes a 0.
 
-Para el promedio realizamos un flatMap(x => x.get("budget")) y filter que no este la fila vacía, y mapeamos los datos al tipo de dato double (para poder realizar la division y obtener un valor preciso) y al final .sum para encontrar la suma de la lista. Dividimos por el tamaño de la misma consulta y obtenemos el promedio. Para el promedio sin cero, hacemos el mismo procedimiento, solo que ahora, al dividir, filtramos que las filas no tengan 0 y trabajamos con ese tamaño.
+Para el promedio realizamos un `flatMap(x => x.get("budget"))` y filter que no este la fila vacía, y mapeamos los datos al tipo de dato double (para poder realizar la division y obtener un valor preciso) y al final .sum para encontrar la suma de la lista. Dividimos por el tamaño de la misma consulta y obtenemos el promedio. Para el promedio sin cero, hacemos el mismo procedimiento, solo que ahora, al dividir, filtramos que las filas no tengan 0 y trabajamos con ese tamaño.
 
 
 ```Scala
@@ -100,11 +100,10 @@ Para poder realizar la generación de del diagrama BarChart, es necesario enviar
 
 Para encontrar los nombres de las películas con los budget mas altos, guardamos nuestro resultado en un val llamado budget, donde partimos de data y realizamos un mapeo para generar tuplas con el primer elemento siendo el titulo y el segundo siendo su budget, el cual se convierte un tipo de dato Long. Después, ordenamos de mayor a menor por el budget y tomamos los 10 primeros resultados.  
 
-Para
-
 ```Scala
-    val budget = data
+  val budget = data
     .map(x => (x("title"), x("budget").toLong))
+    .filter(_._1.nonEmpty)
     .sortBy(_._2)
     .reverse
     .take(10)
@@ -123,6 +122,10 @@ Para la generación de su respectivo diagrama BarChart, enviamos como parámetro
     .render()
     .write(new File("/Users/carlosmontero/Desktop/ColumnasNumericas/Top10BudgetMovies.png"))
 ```
+
+Observaciones:
+* Al momento de generar las tuplas, es necesario convertir los valores numéricos al tipo de dato que son.
+* En el caso de runtime, tiene valores de tipo double, pero ademas, contiene dos filas que tienen ingresados un String sin un numero decimal. Estos dos valores no se pueden convertir a valores de tipo double, es por esto que realizamos un filter donde se obtengan solamente valores que tengan un "." utilizando el método `filter(_._2.contains("."))`
 
 ![Gender2](https://user-images.githubusercontent.com/93013024/217073136-a764fb3d-fcf4-47e5-92c3-0dd59884d7c3.png)
 ![Genres](https://user-images.githubusercontent.com/93013024/217073143-cae45d02-0db2-45db-b9dc-79a3ba42ba8f.png)
@@ -150,8 +153,9 @@ Para las columnas numéricas, es necesario agrupar los valores de cada columna p
       .sortBy(_._2)
       .reverse
   }
+```
 
-Para utilizar la la función, partimos de nuestro val Data donde es necesario hacer un flatMap(x => x.get("title")) con el nombre de la columna, en este caso utilizamos como ejemplo title, y filtramos que no este vacía la fila. Guardamos los resultados en un val del nombre de la columna y la utilizamos como parámetro de la función groupBy. Obtendremos la lista de filas de tuplas con el elemento y cantidad de apariciones. 
+Para utilizar la la función, partimos de nuestro val Data donde es necesario hacer un `flatMap(x => x.get("title"))` con el nombre de la columna, en este caso utilizamos como ejemplo title, y filtramos que no este vacía la fila. Guardamos los resultados en un val del nombre de la columna y la utilizamos como parámetro de la función groupBy. Obtendremos la lista de filas de tuplas con el elemento y cantidad de apariciones. 
 
 ```Scala
     val title = data
@@ -160,6 +164,26 @@ Para utilizar la la función, partimos de nuestro val Data donde es necesario ha
   val titleGroupBy = groupBy(title)
 ```
 
+Observaciones:
+* Existen títulos repetidos, los cuales fueron encontrados mediante un filtro donde después de agrupar los títulos, filtramos que la cantidad de apariciones se mayor a 1 y lo guardamos en un `val repeatedTitles = titleGroupBy.filter(_._2 > 1).` Como resultado obtuvimos "Out of the Blue", "The Host" y "Batman"
+
+Para las columnas JSON utilizamos la siguiente función:
+
+```Scala
+  val parse = (columna: String) => {
+    data.flatMap(x => x.get(columna)).map(Json.parse)
+  }
+```
+
+Se realiza el método parse de la clase Json, después realizamos la agrupación de los valores con el key "name" convertidos a String. Enviamos el resultado a la función groupBy para obtener la agrupación con la cantidad de apariciones y tomamos 10. Realizamos el mismo proceso para construir el BarChart.
+
+```Scala
+  val production_companies = parse("production_companies")
+
+  val production_companiesName = production_companies.flatMap(_ \\ "name").map(_.toString)
+  val production_companiesGroupBy = groupBy(production_companiesName)
+
+  val top10Production_companies = production_companiesGroupBy.take(10)
 ```
 
 ![Top10BudgetMovies](https://user-images.githubusercontent.com/93013024/217073368-15be16bd-5d1f-4ee0-b55e-a8c8bc87a8d8.png)

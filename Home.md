@@ -107,7 +107,7 @@ Para el promedio realizamos un flatMap(x => x.get("budget")) y filter que no est
 
 ### Columnas No Numéricas
 
-Para las columnas numéricas, es necesario agrupar los valores de cada columna para obtener el tamaño de sus apariciones. Es por esto que creamos una función anónima, la cual es asignada al val groupBy donde se recibe una lista de tipo de dato String. Agrupamos los elementos por cada nombre y obtenemos una tupla con el nombre del elemento, y la lista de todos esos elementos en la lista. Utilizamos el método mapeo para convertir las tuplas en tuplas del nombre del elemento y el tamaño de la lista de elementos. 
+Para las columnas numéricas, es necesario agrupar los valores de cada columna para obtener el tamaño de sus apariciones. Es por esto que creamos una función anónima, la cual es asignada al val groupBy donde se recibe una lista de tipo de dato String. Agrupamos los elementos por cada nombre y obtenemos una tupla con el nombre del elemento, y la lista de todos esos elementos en la lista. Utilizamos el método mapeo para convertir las tuplas en tuplas del nombre del elemento y el tamaño de la lista de elementos. Convertimos a una lista y ordenamos por el numero de mayor a menor. 
 
 ```Scala
   val groupBy = (list: List[String]) => {

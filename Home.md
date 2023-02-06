@@ -285,7 +285,43 @@ Finalmente creamos las tablas que se crean a partir de la relación muchos a muc
 
 ### Opc1: Proceso mediante Lenguaje de Programación​
 
+```Scala
+  val newRowMovie = Movie.map(x =>
+    sql"""
+         |INSERT INTO Movie (`index`, budget, homepage, idMovie, name_original_language, original_title, overview, popularity, release_date, revenue, runtime, nameStatus, tagline, title, vote_average, vote_count, nameDirector)
+         |VALUES
+         |(${x._1}, ${x._2}, ${x._3}, ${x._4}, ${x._5}, ${x._6}, ${x._7}, ${x._8}, ${x._9}, ${x._10}, ${x._11}, ${x._12}, ${x._13}, ${x._14}, ${x._15}, ${x._16}, ${x._17})
+           """.stripMargin
+      .update
+      .apply())
+```
+
 ### Opc2: Script SQL (DDL)
+
+```Scala
+  SQL_INSERT_PATTERN_Original_language =
+    """INSERT INTO `original_language` (`name_original_language`)
+      |VALUES
+      |('%s');
+      |""".stripMargin
+
+  val scriptDataOriginal_language = original_language
+    .map(x => SQL_INSERT_PATTERN_Original_language.formatLocal(java.util.Locale.US,
+      x,
+    ))
+
+  val scriptFileOriginal_language = new File("/Users/carlosmontero/Desktop/original_language.sql")
+  if (scriptFileOriginal_language.exists()) scriptFileOriginal_language.delete()
+
+  scriptDataOriginal_language.foreach(insert =>
+    Files.write(Paths.get("/Users/carlosmontero/Desktop/original_language.sql"),
+      insert.getBytes(StandardCharsets.UTF_8),
+      StandardOpenOption.CREATE,
+      StandardOpenOption.APPEND)
+  )
+```
+
+### Métodos escogidos
 
 Existen dos maneras de poblar la base de datos.
 

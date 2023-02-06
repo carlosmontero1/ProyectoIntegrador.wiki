@@ -186,7 +186,7 @@ val Cast = data
 
 La columna “crew” fue una columna muy interesante al momento de realizar la limpieza de ella. En este caso, “crew” almacena un arreglo de elemtos JSON. Al abrir el CSV en la aplicación de Numbers, evidenciamos un detalle que nos llama la atención. Los keys de los JSON tienen comillas simples.  <br>
 
-<img width="500" alt="image" src="https://user-images.githubusercontent.com/93013024/216445200-1141e91e-078e-444e-a533-a6d9f548e684.png">
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/93013024/216445200-1141e91e-078e-444e-a533-a6d9f548e684.png">
 
 Este problema se hace presente al momento de querer realizar el método parse de la clase Json. Si intentamos realizar un mapeo utilizando el método parse con el String con el que estamos trabajando, data.map(x => x("crew")).map(Json.parse), se produce un error debido a las comillas donde el IDE IntelliJ nos comunica que “esperaba comillas dobles para comenzar el nombre del campo” <br>
 

@@ -94,6 +94,36 @@ Para el promedio realizamos un flatMap(x => x.get("budget")) y filter que no est
   val promedioSinCero = data.flatMap(x => x.get("budget")).filter(_.nonEmpty).map(x => x.toDouble).sum / data.flatMap(x => x.get("budget")).filter(_.nonEmpty).filter(x => x.toInt != 0).map(x => x.toDouble).size
 ```
 
+Ahora, generaremos diagramas en base a las columnas numéricas.
+
+Para poder realizar la generación de del diagrama BarChart, es necesario enviar una lista de Strings para describir la columna y un lista de números tipo double identificando la cantidad.
+
+Para encontrar los nombres de las películas con los budget mas altos, guardamos nuestro resultado en un val llamado budget, donde partimos de data y realizamos un mapeo para generar tuplas con el primer elemento siendo el titulo y el segundo siendo su budget, el cual se convierte un tipo de dato Long. Después, ordenamos de mayor a menor por el budget y tomamos los 10 primeros resultados.  
+
+Para
+
+```Scala
+    val budget = data
+    .map(x => (x("title"), x("budget").toLong))
+    .sortBy(_._2)
+    .reverse
+    .take(10)
+```
+
+Para la generación de su respectivo diagrama BarChart, enviamos como parámetro el mapeo de budget que obtiene los segundos elementos (budget) convertidos a Double. En el xAxis enviamos el mapeo de budget para obtener la primera columna, los títulos de las películas como String para que aparezcan como los nombres de las columnas. Para mejor visualización del diagrama, hemos escogido que en ybounds, el numero desde donde empiezan las cantidades es 200000000 en y.
+
+```Scala
+  BarChart(budget.map(_._2.toDouble))
+    .title("Top 10 movies por mayor presupuesto")
+    .xAxis(budget.map(_._1))
+    .yAxis()
+    .ybounds(200000000)
+    .frame()
+    .yLabel("Valor")
+    .render()
+    .write(new File("/Users/carlosmontero/Desktop/ColumnasNumericas/Top10BudgetMovies.png"))
+```
+
 ![Gender2](https://user-images.githubusercontent.com/93013024/217073136-a764fb3d-fcf4-47e5-92c3-0dd59884d7c3.png)
 ![Genres](https://user-images.githubusercontent.com/93013024/217073143-cae45d02-0db2-45db-b9dc-79a3ba42ba8f.png)
 ![Keywords](https://user-images.githubusercontent.com/93013024/217073150-abbff46c-f278-44bc-9522-035482324945.png)

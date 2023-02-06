@@ -221,7 +221,7 @@ Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, qu
 
 Existen dos maneras en las que podemos poblar nuestra base de datos. Es posible crear las tablas desde MySQL WORKBENCH, pero nuestro equipo ha decidido crear las tablas desde el entorno IntelliJ, ademas de la creación de scripts SQL donde las sentencias fueron creadas desde Scala. 
 
-### Creación  de tablas
+### Coneccion a Base de Datos
 
 Para la creación de las tablas, nos basamos en nuestros modelos conceptuales, lógicos y físicos.
 
@@ -240,6 +240,8 @@ Nos conectamos a la base de datos utilizando el siguiendo código.
 ``` 
 
 Colocamos nuestra contraseña donde dice PASSWORD y asi conectarnos a nuestra base de datos.
+
+### Creación de tablas
 
 Creamos una sentencia SQL, con el nombre de la respectiva tabla, sus columnas y respectivos typos de datos y tamaño de cada columna. Especificamos llaves primarias y foráneas. Finalmente utilizamos el método stripMargin para formatear el texto al eliminar el | y espacios en blancos después de el carácter. Utilizamos el método update.apply() para ejecutar la sentencia SQL y crear la tabla.
 

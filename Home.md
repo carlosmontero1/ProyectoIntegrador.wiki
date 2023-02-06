@@ -127,6 +127,7 @@ Observaciones:
 * Al momento de generar las tuplas, es necesario convertir los valores numéricos al tipo de dato que son.
 * En el caso de runtime, tiene valores de tipo double, pero ademas, contiene dos filas que tienen ingresados un String sin un numero decimal. Estos dos valores no se pueden convertir a valores de tipo double, es por esto que realizamos un filter donde se obtengan solamente valores que tengan un "." utilizando el método `filter(_._2.contains("."))`
 * Dependiendo de que tan amplia es la diferencia entre valores de distintas columnas, modificamos el valor desde donde parten los valores en yBounds del BarChart.
+* Dependiendo de que tan amplia es la diferencia, en algunos casos aplicamos la raíz cubica para mostrar los resultados en base 3. Al calcular valores, como por ejemplo las cantidades de intervalos en budget, aplicamos cbrt los valores calculados.
 
 ![Gender2](https://user-images.githubusercontent.com/93013024/217073136-a764fb3d-fcf4-47e5-92c3-0dd59884d7c3.png)
 ![Genres](https://user-images.githubusercontent.com/93013024/217073143-cae45d02-0db2-45db-b9dc-79a3ba42ba8f.png)

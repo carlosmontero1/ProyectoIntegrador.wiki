@@ -321,6 +321,18 @@ Creamos una funcion definida, al cual se le asigna el nombre replacePatterns, qu
     .filter(_.isSuccess)
 ```
 
+### Director
+
+Al realizar el análisis de la columna director, nos dimos cuenta de que existían nombres como Roland Joff\u00e9 los cuales contenían caracteres unicode. Creamos un val llamado Director donde obtendremos los nombres almacenados en la columna "director" y filtramos los elementos que contienen nombres. Realizamos un mapeo con el método processEscapes de la clase StringContext y a los resultados aplicamos .distinct para obtener valores no repetidos y .sorted para que se encuentren en orden.
+
+```Scala
+  val Director = data
+    .flatMap(x => x.get("director"))
+    .filter(!_.equals(""))
+    .map(StringContext.processEscapes)
+    .distinct
+    .sorted
+```
 
 ## Trabajo con base de datos
 

@@ -171,7 +171,7 @@ Para las columnas JSON utilizamos la siguiente función:
 
 ```Scala
   val parse = (columna: String) => {
-    data.flatMap(x => x.get(columna)).map(Json.parse)
+    data.flatMap(x => x.get(columna)).filter(_.nonEmpty).map(Json.parse)
   }
 ```
 
